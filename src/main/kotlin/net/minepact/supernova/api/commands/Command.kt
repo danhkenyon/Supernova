@@ -1,9 +1,9 @@
 package net.minepact.supernova.api.commands
 
 import net.minepact.supernova.api.commands.arguments.CommandArguments
+import net.minepact.supernova.api.minecraft.player.User
 import net.minepact.supernova.api.permissions.Permission
 import net.minepact.supernova.api.server.ServerType
-import org.bukkit.command.CommandSender
 
 abstract class Command(
     val server: ServerType = ServerType.GLOBAL,
@@ -15,5 +15,5 @@ abstract class Command(
     val playerOnly: Boolean = false,
     val usage: CommandUsage
 ) {
-    abstract fun execute(sender: CommandSender, args: CommandArguments): CommandResult
+    abstract fun execute(user: User, args: CommandArguments): CommandResult
 }

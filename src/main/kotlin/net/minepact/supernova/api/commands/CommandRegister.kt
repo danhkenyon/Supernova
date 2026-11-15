@@ -10,6 +10,8 @@ import net.minepact.supernova.api.logger.Logger
 import net.minepact.supernova.api.message.MessageBuilder
 import net.minepact.supernova.api.message.helpers.Messages.ERROR_PREFIX
 import net.minepact.supernova.api.message.sendMessage
+import net.minepact.supernova.api.minecraft.player.User
+import net.minepact.supernova.api.minecraft.player.UserRegistry
 import net.minepact.supernova.api.server.ServerType
 import org.bukkit.Bukkit
 import org.bukkit.command.CommandMap
@@ -39,6 +41,9 @@ class CommandRegister {
                 label: String,
                 args: Array<String>
             ): Boolean {
+                val user: User = UserRegistry.get(if (sender is Player) sender.uniqueId else UUID(0, 0))
+                    ?: return false
+
                 if (
                     !sender.hasPermission(command.permission.node) &&
                     !sender.hasPermission("nexus.command.bypass") &&
@@ -113,7 +118,7 @@ class CommandRegister {
                         return true
                     }
 
-                    when (command.execute(sender, CommandArguments(parsedArgs.values))) {
+                    when (command.execute(user, CommandArguments(parsedArgs.values))) {
                         CommandResult.SUCCESS -> {
                             RAN_COMMANDS.getOrPut(
                                 (sender as? Player)?.uniqueId ?: UUID(

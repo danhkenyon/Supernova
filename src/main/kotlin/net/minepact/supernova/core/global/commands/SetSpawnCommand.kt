@@ -11,13 +11,9 @@ import net.minepact.supernova.api.config.ConfigValue
 import net.minepact.supernova.api.message.action.Action
 import net.minepact.supernova.api.message.helpers.Messages.ERROR_PREFIX
 import net.minepact.supernova.api.message.helpers.Messages.NEXUS_PREFIX
-import net.minepact.supernova.api.message.sendMessage
-import net.minepact.supernova.api.minecraft.spawn.SpawnData
+import net.minepact.supernova.api.minecraft.player.User
+import net.minepact.supernova.api.minecraft.player.location.SpawnData
 import net.minepact.supernova.api.permissions.Permission
-import org.bukkit.Bukkit
-import org.bukkit.Location
-import org.bukkit.command.CommandSender
-import org.bukkit.entity.Player
 
 class SetSpawnCommand : Command(
     name = "set-spawn",
@@ -29,13 +25,13 @@ class SetSpawnCommand : Command(
         arguments = listOf()
     )
 ) {
-    override fun execute(sender: CommandSender, args: CommandArguments): CommandResult {
-        assert(sender is Player)
-        val player = sender as Player
+    override fun execute(user: User, args: CommandArguments): CommandResult {
+        val player = user.asBukkitPlayer() ?: throw IllegalStateException("User is not a BukkitPlayer!")
 
         val config: ConfigFile? = ConfigRegistry.get("config")
         if (config == null) {
-            sender.sendMessage(ERROR_PREFIX
+            user.sendMessage(
+                ERROR_PREFIX
                     .append("<red>The file you entered is not registered. If this is an error, contact a plugin developer.")
                     .build()
             )
@@ -58,7 +54,8 @@ class SetSpawnCommand : Command(
             pitch = player.pitch
         )
 
-        sender.sendMessage(NEXUS_PREFIX
+        user.sendMessage(
+            NEXUS_PREFIX
             .append("<green>Set spawn at your current location.") {
                 action(Action.SHOW_TEXT,
                         "<yellow>World: <white>${player.world.name}\n"+

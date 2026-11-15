@@ -12,9 +12,8 @@ import net.minepact.supernova.api.config.ConfigRegistry
 import net.minepact.supernova.api.config.ConfigValue
 import net.minepact.supernova.api.message.helpers.Messages.ERROR_PREFIX
 import net.minepact.supernova.api.message.helpers.Messages.NEXUS_PREFIX
-import net.minepact.supernova.api.message.sendMessage
+import net.minepact.supernova.api.minecraft.player.User
 import net.minepact.supernova.api.permissions.Permission
-import org.bukkit.command.CommandSender
 
 class ConfigCommand : Command(
     name = "config",
@@ -61,7 +60,7 @@ class ConfigCommand : Command(
         )
     )
 ) {
-    override fun execute(sender: CommandSender, args: CommandArguments): CommandResult {
+    override fun execute(user: User, args: CommandArguments): CommandResult {
         val path: String = args.get("path")
         val action: String = args.get("action")
 
@@ -69,7 +68,7 @@ class ConfigCommand : Command(
         val config = ConfigRegistry.get(configName)
 
         if (config == null) {
-            sender.sendMessage(
+            user.sendMessage(
                 ERROR_PREFIX.append("<red>The file you entered is not registered. If this is an error, contact a plugin developer.")
                     .build()
             )
@@ -81,7 +80,7 @@ class ConfigCommand : Command(
                 val (key, value) = Pair(args.get<String>("key"), args.get<Any>("value"))
 
                 config.setValue(ConfigValue(key, value))
-                sender.sendMessage(
+                user.sendMessage(
                     NEXUS_PREFIX.append("<green>Set the value of <white>${key}</white> to <white>${value}</white>. [<white>${path}</white>]")
                         .build()
                 )
@@ -90,10 +89,10 @@ class ConfigCommand : Command(
             }
 
             "get-value" -> {
-                val (key, value) = getKeyIfNotNull(sender, args, config, path)
+                val (key, value) = getKeyIfNotNull(user, args, config, path)
                 if (value == null) return CommandResult.FAILURE
 
-                sender.sendMessage(
+                user.sendMessage(
                     NEXUS_PREFIX.append("<green>The value of <white>${key}</white> is <white>${value.value}</white>. [<white>${path}</white>]")
                         .build()
                 )
@@ -101,11 +100,11 @@ class ConfigCommand : Command(
             }
 
             "remove-value" -> {
-                val (key, value) = getKeyIfNotNull(sender, args, config, path)
+                val (key, value) = getKeyIfNotNull(user, args, config, path)
                 if (value == null) return CommandResult.FAILURE
 
                 config.removeValue(key)
-                sender.sendMessage(
+                user.sendMessage(
                     NEXUS_PREFIX.append("<green>Removed <white>${key}</white>. [<white>${path}</white>]").build()
                 )
                 CommandResult.SUCCESS
@@ -113,10 +112,11 @@ class ConfigCommand : Command(
 
             "reload" -> {
                 val startTime: Long = System.currentTimeMillis()
-                sender.sendMessage(NEXUS_PREFIX.append("<yellow>Reloading <white>${path}</white>...").build())
+                user.sendMessage(NEXUS_PREFIX.append("<yellow>Reloading <white>${path}</white>...").build())
                 config.reload()
-                sender.sendMessage(
-                    NEXUS_PREFIX.append("<green>Reloaded <white>${path}</white> in <white>${System.currentTimeMillis() - startTime}</white>ms.")
+                user.sendMessage(
+                    NEXUS_PREFIX
+                        .append("<green>Reloaded <white>${path}</white> in <white>${System.currentTimeMillis() - startTime}</white>ms.")
                         .build()
                 )
                 CommandResult.SUCCESS
@@ -127,7 +127,7 @@ class ConfigCommand : Command(
     }
 
     private fun getKeyIfNotNull(
-        sender: CommandSender,
+        sender: User,
         args: CommandArguments,
         config: ConfigFile,
         path: String
@@ -137,7 +137,8 @@ class ConfigCommand : Command(
 
         if (value == null) {
             sender.sendMessage(
-                ERROR_PREFIX.append("<red>The key '<white>${key}</white>' is not present. [<white>${path}</white>]")
+                ERROR_PREFIX
+                    .append("<red>The key '<white>${key}</white>' is not present. [<white>${path}</white>]")
                     .build()
             )
         }

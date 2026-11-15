@@ -1,16 +1,24 @@
 package net.minepact.supernova
 
-import net.minepact.supernova.api.commands.*
-import net.minepact.supernova.api.config.*
-import net.minepact.supernova.api.events.*
-import net.minepact.supernova.api.items.*
+import net.minepact.supernova.api.commands.CommandRegister
+import net.minepact.supernova.api.commands.findCommands
+import net.minepact.supernova.api.config.ConfigFile
+import net.minepact.supernova.api.config.ConfigRegistry
+import net.minepact.supernova.api.config.ConfigType
+import net.minepact.supernova.api.config.ConfigValue
+import net.minepact.supernova.api.events.EventManager
+import net.minepact.supernova.api.events.findListeners
+import net.minepact.supernova.api.items.ItemRegister
+import net.minepact.supernova.api.items.findItems
 import net.minepact.supernova.api.logger.Logger
 import net.minepact.supernova.api.menus.MenuManager
-import net.minepact.supernova.api.menus.MenuRenderer
 import net.minepact.supernova.api.menus.findMenus
 import net.minepact.supernova.api.message.MessageSystem
-import net.minepact.supernova.api.minecraft.spawn.SpawnData
-import net.minepact.supernova.api.server.*
+import net.minepact.supernova.api.minecraft.player.location.SpawnData
+import net.minepact.supernova.api.server.DEFAULT_SERVER_NAME
+import net.minepact.supernova.api.server.DEFAULT_SERVER_TYPE
+import net.minepact.supernova.api.server.ServerInfo
+import net.minepact.supernova.api.server.ServerType
 import org.bukkit.plugin.java.JavaPlugin
 
 class Main : JavaPlugin() {
