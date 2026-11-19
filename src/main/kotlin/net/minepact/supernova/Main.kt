@@ -19,6 +19,8 @@ import net.minepact.supernova.api.server.DEFAULT_SERVER_NAME
 import net.minepact.supernova.api.server.DEFAULT_SERVER_TYPE
 import net.minepact.supernova.api.server.ServerInfo
 import net.minepact.supernova.api.server.ServerType
+import net.minepact.supernova.core.global.runnables.VanishRunnable
+import org.bukkit.Bukkit
 import org.bukkit.plugin.java.JavaPlugin
 
 class Main : JavaPlugin() {
@@ -73,6 +75,8 @@ class Main : JavaPlugin() {
 
         Logger.log("Registering events...")
         findListeners("net.minepact.supernova").forEach { eventManager.register(it) }
+
+        Bukkit.getScheduler().runTaskTimer(this, VanishRunnable(), 0L, 20L)
     }
 
     override fun onDisable() {

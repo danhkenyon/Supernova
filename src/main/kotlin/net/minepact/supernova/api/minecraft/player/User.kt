@@ -8,6 +8,7 @@ import net.minepact.supernova.api.logger.Logger
 import net.minepact.supernova.api.message.Message
 import net.minepact.supernova.api.message.MessageBuilder
 import net.minepact.supernova.api.message.helpers.Messages.NEXUS_PREFIX
+import net.minepact.supernova.api.message.render.MessageRenderer
 import net.minepact.supernova.api.message.sendMessage
 import org.bukkit.Bukkit
 import org.bukkit.command.CommandSender
@@ -41,7 +42,6 @@ class User(
     fun sendMessage(message: Message) {
         this.asBukkitPlayer()?.sendMessage(message)
     }
-
     fun sendMessage(vararg messages: Message) {
         for (message in messages) sendMessage(message)
     }
@@ -49,7 +49,6 @@ class User(
     fun sendMessage(message: String) {
         sendMessage(MessageBuilder().append(message).build())
     }
-
     fun sendMessage(vararg messages: String) {
         for (message in messages) sendMessage(message)
     }
@@ -68,8 +67,9 @@ class User(
         if (hasPrefix) {
             message.append(prefix.build())
         }
+        message.apply(builder).build()
 
-        sendMessage(message.apply(builder).build())
+        MessageRenderer<>
     }
 
     fun inventory() {}
