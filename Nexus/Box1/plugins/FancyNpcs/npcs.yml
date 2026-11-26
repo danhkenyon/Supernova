@@ -1,0 +1,35 @@
+npcs:
+  20875a37-7932-40f1-9741-f09edeaa484d:
+    name: box
+    creator: 99b72253-a732-4641-9b98-fa6243ebc5de
+    displayName: '&5&lBox'
+    type: PLAYER
+    location:
+      world: world
+      x: 122.0
+      y: 167.0
+      z: 61.99
+      yaw: 0.0
+      pitch: 0.0
+    showInTab: false
+    spawnEntity: true
+    collidable: false
+    glowing: true
+    glowingColor: dark_purple
+    turnToPlayer: false
+    turnToPlayerDistance: -1
+    interactionCooldown: 0.0
+    scale: 1.0
+    visibility_distance: -1
+    visibility: ALL
+    skin:
+      identifier: boltsy
+      variant: AUTO
+      mirrorSkin: false
+    attributes:
+      pose: standing
+    actions:
+      ANY_CLICK:
+        '1':
+          action: send_to_server
+          value: box1

@@ -8,5 +8,7 @@ enum class MessageTarget {
     ACTION_BAR,
     TITLE,
     SUBTITLE,
-    CONSOLE;
+    CONSOLE,
+    SCOREBOARD_TITLE,
+    SCOREBOARD_LINE;
 }

@@ -1,10 +1,6 @@
 package net.minepact.supernova.api.items
 
-import net.minepact.supernova.api.events.items.ItemClickEvent
-import net.minepact.supernova.api.events.items.ItemConsumeEvent
-import net.minepact.supernova.api.events.items.ItemDropEvent
-import net.minepact.supernova.api.events.items.ItemLeftClickEvent
-import net.minepact.supernova.api.events.items.ItemRightClickEvent
+import net.minepact.supernova.api.events.item.*
 import org.bukkit.Material
 
 class ItemBuilder(private val material: Material) {

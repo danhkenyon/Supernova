@@ -14,7 +14,12 @@ import net.minepact.supernova.api.logger.Logger
 import net.minepact.supernova.api.menus.MenuManager
 import net.minepact.supernova.api.menus.findMenus
 import net.minepact.supernova.api.message.MessageSystem
-import net.minepact.supernova.api.minecraft.player.location.SpawnData
+import net.minepact.supernova.api.message.placeholder.Placeholders
+import net.minepact.supernova.api.message.placeholder.SupernovaPlaceholderExpansion
+import net.minepact.supernova.api.misc.SpawnData
+import net.minepact.supernova.api.scoreboard.ScoreboardRegistry
+import net.minepact.supernova.api.scoreboard.ScoreboardRunnable
+import net.minepact.supernova.api.scoreboard.findScoreboards
 import net.minepact.supernova.api.server.DEFAULT_SERVER_NAME
 import net.minepact.supernova.api.server.DEFAULT_SERVER_TYPE
 import net.minepact.supernova.api.server.ServerInfo
@@ -62,6 +67,11 @@ class Main : JavaPlugin() {
     }
 
     override fun onEnable() {
+        if (Bukkit.getPluginManager().getPlugin("PlaceholderAPI") != null) {
+            Placeholders.register()
+            SupernovaPlaceholderExpansion().register()
+        }
+
         MessageSystem.initialize()
 
         Logger.log("Registering commands...")
@@ -76,7 +86,13 @@ class Main : JavaPlugin() {
         Logger.log("Registering events...")
         findListeners("net.minepact.supernova").forEach { eventManager.register(it) }
 
-        Bukkit.getScheduler().runTaskTimer(this, VanishRunnable(), 0L, 20L)
+        Logger.log("Registering scoreboards...")
+        findScoreboards().forEach { ScoreboardRegistry.register(it.first, it.second) }
+
+        server.messenger.registerOutgoingPluginChannel(this, "BungeeCord")
+
+        VanishRunnable().runTaskTimer(this, 0L, 20L)
+        ScoreboardRunnable().runTaskTimer(this, 0L, 20L)
     }
 
     override fun onDisable() {

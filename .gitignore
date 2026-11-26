@@ -1,22 +1,31 @@
-
+# IDE
 .DS_Store
-
-.gradle
-
-build
-
-out/
-.idea
-*.iml
+.idea/
 .idea_modules/
+*.iml
+*.ipr
+*.iws
 
+# Gradle
+.gradle/
+build/
+out/
+
+# Java
 hs_err_pid*
 
-run
-
+# Minecraft server runtime
+run/
 .paper/
 libraries/
 cache/
 logs/
 versions/
-session.lock
+*.lock
+
+# Plugin data
+Nexus/Hub1/plugins/Essentials/userdata/
+Nexus/Hub1/plugins/LuckPerms/translations/
+
+# Minecraft world runtime data
+Nexus/Hub1/world/session.lock

@@ -1,6 +1,6 @@
 package net.minepact.supernova.api.items
 
-import net.minepact.supernova.api.events.items.*
+import net.minepact.supernova.api.events.item.*
 
 class ItemCallbacks internal constructor(
     val onClick: ((ItemClickEvent) -> Unit)? = null,

@@ -12,8 +12,8 @@ import net.minepact.supernova.api.config.ConfigRegistry
 import net.minepact.supernova.api.config.ConfigValue
 import net.minepact.supernova.api.message.helpers.Messages.ERROR_PREFIX
 import net.minepact.supernova.api.message.helpers.Messages.NEXUS_PREFIX
-import net.minepact.supernova.api.minecraft.player.User
 import net.minepact.supernova.api.permissions.Permission
+import net.minepact.supernova.api.player.User
 
 class ConfigCommand : Command(
     name = "config",

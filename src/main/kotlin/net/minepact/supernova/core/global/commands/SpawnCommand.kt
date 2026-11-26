@@ -7,8 +7,8 @@ import net.minepact.supernova.api.commands.CommandUsage
 import net.minepact.supernova.api.commands.arguments.CommandArguments
 import net.minepact.supernova.api.message.helpers.Messages.NEXUS_PREFIX
 import net.minepact.supernova.api.message.sendMessage
-import net.minepact.supernova.api.minecraft.player.User
 import net.minepact.supernova.api.permissions.Permission
+import net.minepact.supernova.api.player.User
 import org.bukkit.Bukkit
 import org.bukkit.Location
 

@@ -3,10 +3,10 @@ package net.minepact.supernova.api.items
 import net.minepact.supernova.Main
 import net.minepact.supernova.api.events.EventListener
 import net.minepact.supernova.api.events.Subscribe
-import net.minepact.supernova.api.events.items.ItemConsumeEvent
-import net.minepact.supernova.api.events.items.ItemDropEvent
-import net.minepact.supernova.api.events.items.ItemLeftClickEvent
-import net.minepact.supernova.api.events.items.ItemRightClickEvent
+import net.minepact.supernova.api.events.item.ItemConsumeEvent
+import net.minepact.supernova.api.events.item.ItemDropEvent
+import net.minepact.supernova.api.events.item.ItemLeftClickEvent
+import net.minepact.supernova.api.events.item.ItemRightClickEvent
 import org.bukkit.event.block.Action
 import org.bukkit.event.player.PlayerDropItemEvent
 import org.bukkit.event.player.PlayerInteractEvent

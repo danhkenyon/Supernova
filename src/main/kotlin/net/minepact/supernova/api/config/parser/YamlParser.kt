@@ -10,11 +10,11 @@ import java.io.FileWriter
 class YamlParser : ConfigParser {
     override fun parse(configFile: ConfigFile): List<ConfigValue<Any>> {
         val yaml = FileReader(configFile.getFile()).use {
-            Yaml().load<Map<String, Any>>(it) ?: emptyMap()
+            Yaml().load<Map<String, Any?>>(it) ?: emptyMap()
         }
 
         fun flatten(
-            map: Map<String, Any>,
+            map: Map<String, Any?>,
             prefix: String = ""
         ): List<ConfigValue<Any>> {
             return map.flatMap { (key, value) ->
@@ -23,9 +23,11 @@ class YamlParser : ConfigParser {
 
                 when (value) {
                     is Map<*, *> -> flatten(
-                        value.entries.associate { (k, v) -> k.toString() to v as Any },
+                        value.entries.associate { (k, v) -> k.toString() to v },
                         fullKey
                     )
+
+                    null -> emptyList()
 
                     else -> listOf(ConfigValue(fullKey, value))
                 }

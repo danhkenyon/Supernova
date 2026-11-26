@@ -1,0 +1,27 @@
+example:
+  title: "Example"
+  weight: 0
+  conditions:
+    permission: null
+    world: null
+    server: null
+  lines:
+    - "Example Line 1"
+    - "Example Line 2"
+    - "Example Line 3"
+
+default:
+  title: "     <g:#6f0fc9:#a25ae4><bold>Nexus<reset>     "
+  weight: 10
+  conditions:
+    permission: null
+    world: null
+    server: null
+  lines:
+    - "Date: %date%"
+    - " "
+    - "<dark_purple>UUID: <white>%uuid%</white>"
+    - "<dark_purple>Name: <white>%username%</white>"
+    - "<dark_purple>Vanished: %vanished%"
+    - " "
+    - "<gray>Discord: discord.gg/nexus"

@@ -2,10 +2,10 @@ package net.minepact.supernova.core.global.events
 
 import net.minepact.supernova.api.events.EventListener
 import net.minepact.supernova.api.events.Subscribe
-import net.minepact.supernova.api.minecraft.player.User
-import net.minepact.supernova.api.minecraft.player.UserData
-import net.minepact.supernova.api.minecraft.player.UserRegistry
-import net.minepact.supernova.api.minecraft.player.getIPv4
+import net.minepact.supernova.api.player.User
+import net.minepact.supernova.api.player.UserData
+import net.minepact.supernova.api.player.UserRegistry
+import net.minepact.supernova.api.player.getIPv4
 import org.bukkit.event.player.PlayerJoinEvent
 
 class PlayerJoinListener : EventListener {

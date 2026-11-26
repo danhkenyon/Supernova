@@ -4,7 +4,7 @@ godmode: false
 flymode: false
 muted: false
 jailed: false
-ip-address: 192.168.0.103
+ip-address: 127.0.0.1
 afk: false
 socialspy: false
 npc: false
@@ -12,28 +12,28 @@ powertoolsenabled: true
 accepting-pay: true
 baltop-exempt: false
 timestamps:
-  lastteleport: 1793737100244
+  lastteleport: 1795725300594
   lastheal: 0
   mute: 0
   jail: 0
   onlinejail: 0
-  logout: 1794263860000
-  login: 1794263896079
+  logout: 1795736250325
+  login: 1795736284819
 money: '0'
 last-account-name: dankenyon
 lastlocation:
   world: 0093eff2-e561-4c9e-b53e-91b1347a99e6
   world-name: world
-  x: -0.30000001192092896
-  y: 177.73776438916394
-  z: 61.35800498702442
-  yaw: -68.55000305175781
-  pitch: 6.149991989135742
+  x: 122.0
+  y: 165.0
+  z: 83.0
+  yaw: -1.7500008344650269
+  pitch: 3.750014543533325
 logoutlocation:
   world: 0093eff2-e561-4c9e-b53e-91b1347a99e6
   world-name: world
-  x: -1.2802560476718472
-  y: -5.8749791170739005
-  z: 0.0
-  yaw: 0.0
-  pitch: 0.0
+  x: 121.96636113409386
+  y: 166.0
+  z: 63.72400529082244
+  yaw: 179.89999389648438
+  pitch: -0.10000000149011612

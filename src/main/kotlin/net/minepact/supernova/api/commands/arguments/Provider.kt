@@ -1,6 +1,6 @@
 package net.minepact.supernova.api.commands.arguments
 
-import net.minepact.supernova.api.minecraft.player.UserRegistry
+import net.minepact.supernova.api.player.UserRegistry
 import org.bukkit.Bukkit
 import org.bukkit.GameMode
 import org.bukkit.command.CommandSender

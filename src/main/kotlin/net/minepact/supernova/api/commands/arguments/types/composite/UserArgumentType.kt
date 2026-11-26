@@ -2,8 +2,8 @@ package net.minepact.supernova.api.commands.arguments.types.composite
 
 import net.minepact.supernova.api.commands.arguments.ArgumentContext
 import net.minepact.supernova.api.commands.arguments.types.ArgumentType
-import net.minepact.supernova.api.minecraft.player.User
-import net.minepact.supernova.api.minecraft.player.UserRegistry
+import net.minepact.supernova.api.player.User
+import net.minepact.supernova.api.player.UserRegistry
 
 object UserArgumentType : ArgumentType<User> {
     override val name = "user"

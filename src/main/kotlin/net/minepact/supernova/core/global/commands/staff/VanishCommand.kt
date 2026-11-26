@@ -7,14 +7,14 @@ import net.minepact.supernova.api.commands.arguments.CommandArguments
 import net.minepact.supernova.api.commands.arguments.ExpectedArgument
 import net.minepact.supernova.api.commands.arguments.Provider
 import net.minepact.supernova.api.commands.arguments.types.composite.UserArgumentType
-import net.minepact.supernova.api.minecraft.player.User
-import net.minepact.supernova.api.minecraft.player.VanishManager
 import net.minepact.supernova.api.permissions.Permission
+import net.minepact.supernova.api.player.User
+import net.minepact.supernova.api.player.VanishManager
 
 class VanishCommand : Command(
     name = "vanish",
     description = "Provides a user's data to the sender.",
-    permission = Permission("nexus.admin.info"),
+    permission = Permission("nexus.admin.vanish"),
     aliases = listOf("v"),
     usage = CommandUsage(
         label = "vanish",
@@ -22,7 +22,7 @@ class VanishCommand : Command(
             ExpectedArgument(
                 name = "user",
                 type = UserArgumentType,
-                contextualProvider = { context -> Provider.CONFIG_FILES(context.sender) },
+                contextualProvider = { context -> Provider.USERS(context.sender) },
                 optional = true
             )
         )
@@ -30,8 +30,6 @@ class VanishCommand : Command(
 ) {
     override fun execute(user: User, args: CommandArguments): CommandResult {
         val target: User = args.getOrNull("user") ?: user
-
-        target.data.vanished = !target.data.vanished
 
         if (target.data.vanished) {
             VanishManager.remove(target)
@@ -46,6 +44,8 @@ class VanishCommand : Command(
                 build()
             }
         }
+
+        target.data.vanished = !target.data.vanished
 
         return CommandResult.SUCCESS
     }

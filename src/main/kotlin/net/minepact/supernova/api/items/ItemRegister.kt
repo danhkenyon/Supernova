@@ -1,6 +1,6 @@
 package net.minepact.supernova.api.items
 
-import net.minepact.supernova.api.minecraft.NamespacedKeys
+import net.minepact.supernova.api.misc.NamespacedKeys
 import org.bukkit.inventory.ItemStack
 import org.bukkit.persistence.PersistentDataType
 

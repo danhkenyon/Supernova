@@ -10,3 +10,6 @@ load: STARTUP
 
 authors: [ danhkenyon ]
 website: https://nexus.net/
+
+softdepend:
+  - PlaceholderAPI

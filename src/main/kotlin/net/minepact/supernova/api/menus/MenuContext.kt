@@ -1,10 +1,10 @@
 package net.minepact.supernova.api.menus
 
-import org.bukkit.entity.Player
+import net.minepact.supernova.api.player.User
 
 @Suppress("UNCHECKED_CAST")
 class MenuContext internal constructor(
-    val player: Player,
+    val user: User,
     val menu: Menu
 ) {
     private val values = mutableMapOf<String, Any>()

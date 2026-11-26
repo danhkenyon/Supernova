@@ -10,8 +10,8 @@ import net.minepact.supernova.api.logger.Logger
 import net.minepact.supernova.api.message.MessageBuilder
 import net.minepact.supernova.api.message.helpers.Messages.ERROR_PREFIX
 import net.minepact.supernova.api.message.sendMessage
-import net.minepact.supernova.api.minecraft.player.User
-import net.minepact.supernova.api.minecraft.player.UserRegistry
+import net.minepact.supernova.api.player.User
+import net.minepact.supernova.api.player.UserRegistry
 import net.minepact.supernova.api.server.ServerType
 import org.bukkit.Bukkit
 import org.bukkit.command.CommandMap
@@ -167,20 +167,19 @@ class CommandRegister {
                     !sender.isOp
                 ) return mutableListOf()
 
-                val index = args.size - 1
+                val index = (args.size - 1).coerceAtLeast(0)
                 val current = args.lastOrNull()?.lowercase() ?: ""
-                val expected = command.usage.arguments.getOrNull(index) ?: return mutableListOf()
 
-                return sequenceOf(expected)
-                    .filter { it.permission?.let(sender::hasPermission) ?: true }
-                    .filter { it.senderFilter?.invoke(sender) ?: true }
-                    .flatMap { arg ->
-                        when {
-                            arg.dynamicProvider != null -> arg.dynamicProvider.invoke(sender).asSequence()
-                            arg.potentialValues != null -> arg.potentialValues.asSequence()
-                            else -> emptySequence()
-                        }
-                    }
+                val argument = command.usage.arguments.getOrNull(index) ?: return mutableListOf()
+                if (argument.permission?.let(sender::hasPermission) == false) return mutableListOf()
+                if (argument.senderFilter?.invoke(sender) == false) return mutableListOf()
+
+                val suggestions = buildList {
+                    addAll(argument.dynamicProvider?.invoke(sender).orEmpty())
+                    addAll(argument.potentialValues.orEmpty())
+                }
+
+                return suggestions
                     .filter { it.lowercase().startsWith(current) }
                     .distinct()
                     .toMutableList()

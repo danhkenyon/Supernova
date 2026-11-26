@@ -14,8 +14,17 @@ regions:
         min: {x: 0, y: -49, z: 0}
         max: {x: 229, y: 319, z: 173}
         members: {}
-        flags: { exit: deny, chorus-fruit-teleport: deny, build: deny, invincible: allow,
-                 fall-damage: deny, pvp: deny, exit-via-teleport: deny, mob-spawning: deny }
+        flags:
+          exit-override: false
+          exit: deny
+          chorus-fruit-teleport: deny
+          build: deny
+          fall-damage: deny
+          invincible: allow
+          teleport: { world: world, x: 122.0, y: 165.0, z: 83.0, pitch: -0.1, yaw: 179.9 }
+          pvp: deny
+          exit-via-teleport: deny
+          mob-spawning: deny
         owners: {}
         type: cuboid
         priority: 0

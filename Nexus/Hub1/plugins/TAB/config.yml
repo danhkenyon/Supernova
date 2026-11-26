@@ -9,7 +9,7 @@ header-footer:
         - " "
       footer:
         - " "
-        - "&eNetwork: &f1 &8| &eServer: &f1"
+        - "&eNetwork: &f%bungee_total% &8| &eServer: &f%bungee_hub1%"
         - " "
         - "&6ᴘʟᴀʏ.ɴᴇxᴜs.ᴄᴏᴍ"
         - "&bsᴛᴏʀᴇ.ɴᴇxᴜs.ᴄᴏᴍ"

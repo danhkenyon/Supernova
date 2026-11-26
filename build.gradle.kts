@@ -6,6 +6,7 @@ plugins {
 
 repositories {
     mavenCentral()
+    maven("https://repo.extendedclip.com/content/repositories/placeholderapi/")
 }
 
 dependencies {
@@ -13,6 +14,7 @@ dependencies {
     implementation("com.googlecode.json-simple:json-simple:1.1.1")
     implementation("com.fasterxml.jackson.core:jackson-databind:2.20.1")
     implementation("org.yaml:snakeyaml:2.5")
+    compileOnly("me.clip:placeholderapi:2.11.6")
 }
 
 kotlin {

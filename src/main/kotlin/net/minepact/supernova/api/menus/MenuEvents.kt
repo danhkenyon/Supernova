@@ -60,6 +60,6 @@ class MenuEvents() : EventListener {
         val holder = event.inventory.holder as? MenuHolder ?: return
         val context = holder.context
 
-        if (context.isOpen) MenuManager.close(context.player)
+        if (context.isOpen) MenuManager.close(context.user)
     }
 }

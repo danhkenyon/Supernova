@@ -9,6 +9,7 @@ import net.minepact.supernova.api.message.Message
 import net.minepact.supernova.api.message.MessageSegment
 import net.minepact.supernova.api.message.action.ClickType
 import net.minepact.supernova.api.message.action.MessageAction
+import net.minepact.supernova.api.message.parser.MessageParser
 
 object AdventureAdapter {
     fun convert(message: Message): Component = message.segments.fold(Component.empty()) { result, segment ->
@@ -51,7 +52,7 @@ object AdventureAdapter {
     }
 
     private fun parseToComponent(text: String): Component {
-        val segments = net.minepact.supernova.api.message.parser.MessageParser().parse(text)
+        val segments = MessageParser().parse(text)
         return segments.fold(Component.empty()) { result, segment ->
             result.append(convert(segment))
         }

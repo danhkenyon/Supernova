@@ -2,7 +2,8 @@ package net.minepact.supernova.api.message.render
 
 import net.minepact.supernova.api.message.Message
 import net.minepact.supernova.api.message.MessageTarget
-import java.util.concurrent.ConcurrentHashMap
+import org.bukkit.entity.Player
+import java.util.concurrent.*
 
 object MessageRenderers {
     private val renderers = ConcurrentHashMap<MessageTarget, MessageRenderer<*>>()
@@ -21,9 +22,15 @@ object MessageRenderers {
     fun <T : Any> get(target: MessageTarget): MessageRenderer<T>? {
         return renderers[target] as? MessageRenderer<T>
     }
-    fun <T : Any> render(target: MessageTarget, message: Message): T {
-        val renderer = get<T>(target) ?: error("No renderer registered for $target")
-        return renderer.render(message)
+    fun <T : Any> render(
+        target: MessageTarget,
+        message: Message,
+        player: Player? = null
+    ): T {
+        val renderer = get<T>(target)
+            ?: error("No renderer registered for $target")
+
+        return renderer.render(message, player)
     }
 
     fun clear() {

@@ -11,9 +11,9 @@ import net.minepact.supernova.api.config.ConfigValue
 import net.minepact.supernova.api.message.action.Action
 import net.minepact.supernova.api.message.helpers.Messages.ERROR_PREFIX
 import net.minepact.supernova.api.message.helpers.Messages.NEXUS_PREFIX
-import net.minepact.supernova.api.minecraft.player.User
-import net.minepact.supernova.api.minecraft.player.location.SpawnData
+import net.minepact.supernova.api.misc.SpawnData
 import net.minepact.supernova.api.permissions.Permission
+import net.minepact.supernova.api.player.User
 
 class SetSpawnCommand : Command(
     name = "set-spawn",

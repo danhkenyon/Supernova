@@ -37,8 +37,7 @@ decompressed-bytes-per-second = 5242880
 
 [servers]
 hub1 = "127.0.0.1:25566"
-hub2 = "127.0.0.1:25567"
-minigames = "127.0.0.1:30068"
+box = "127.0.0.1:25567"
 
 try = [
     "hub1"

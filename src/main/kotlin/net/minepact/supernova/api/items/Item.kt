@@ -3,13 +3,13 @@ package net.minepact.supernova.api.items
 import net.minepact.supernova.api.message.MessageBuilder
 import net.minepact.supernova.api.message.MessageTarget
 import net.minepact.supernova.api.message.render.MessageRenderers
-import net.minepact.supernova.api.minecraft.NamespacedKeys
+import net.minepact.supernova.api.misc.NamespacedKeys
 import org.bukkit.Material
 import org.bukkit.enchantments.Enchantment
 import org.bukkit.inventory.ItemFlag
 import org.bukkit.inventory.ItemStack
 import org.bukkit.persistence.PersistentDataType
-import java.util.UUID
+import java.util.*
 
 open class Item internal constructor(
     val id: String,

@@ -1,0 +1,18 @@
+default:
+  title: "<g:#6f0fc9:#a25ae4><bold>Nexus</bold></g> <hex:#afa8b3>|</hex> <hex:#5fd1bc><bold>Hub</bold></hex>"
+  weight: 0
+  conditions:
+    permission: null
+    world: null
+    server: null
+  lines:
+    - " "
+    - " <hex:#c48ae0><bold>Name:</bold></hex> <white>%player_name%"
+    - " <hex:#c48ae0><bold>Rank:</bold></hex> <white>%luckperms_prefix%"
+    - " "
+    - " <hex:#afa8b3><strikethrough>        </strikethrough> <hex:#c48ae0><bold>Servers</bold></hex> <strikethrough>        </strikethrough></hex> "
+    - " <hex:#afa8b3>|</hex> <hex:#c48ae0>Global:</hex> <white>%bungee_total%"
+    - " <hex:#afa8b3>|</hex> <hex:#c48ae0>Hub:</hex> <white>%bungee_hub1%"
+    - " <hex:#afa8b3>|</hex> <hex:#c48ae0>Box:</hex> <white>%bungee_box1%"
+    - " "
+    - "<hex:#535254>ᴘʟᴀʏ.ɴᴇxᴜs.ᴄᴏᴍ"

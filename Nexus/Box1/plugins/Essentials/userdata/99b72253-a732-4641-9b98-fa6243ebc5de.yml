@@ -1,0 +1,39 @@
+teleportenabled: true
+teleportauto: false
+godmode: false
+flymode: false
+muted: false
+jailed: false
+ip-address: 127.0.0.1
+afk: false
+socialspy: false
+npc: false
+powertoolsenabled: true
+accepting-pay: true
+baltop-exempt: false
+timestamps:
+  lastteleport: 1795725300594
+  lastheal: 0
+  mute: 0
+  jail: 0
+  onlinejail: 0
+  logout: 1795736284334
+  login: 1795736251951
+money: '0'
+last-account-name: dankenyon
+lastlocation:
+  world: 0093eff2-e561-4c9e-b53e-91b1347a99e6
+  world-name: world
+  x: 122.0
+  y: 165.0
+  z: 83.0
+  yaw: -1.7500008344650269
+  pitch: 3.750014543533325
+logoutlocation:
+  world: 0093eff2-e561-4c9e-b53e-91b1347a99e6
+  world-name: world
+  x: 122.0
+  y: 165.0
+  z: 83.0
+  yaw: 179.89999389648438
+  pitch: -0.10000000149011612

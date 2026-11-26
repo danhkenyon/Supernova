@@ -232,7 +232,7 @@ class MessageParser {
     }
 
     companion object {
-        private val NAMED_COLORS = mapOf(
+        val NAMED_COLORS = mapOf(
             "black" to MessageColour(0, 0, 0),
             "dark_blue" to MessageColour(0, 0, 170),
             "dark_green" to MessageColour(0, 170, 0),

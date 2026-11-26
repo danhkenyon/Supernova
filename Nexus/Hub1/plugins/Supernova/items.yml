@@ -1,0 +1,7 @@
+items:
+  starter_token:
+    material: PAPER
+    name: "&6Starter Token"
+    lore:
+      - "&7A token issued to new players"
+    amount: 1
