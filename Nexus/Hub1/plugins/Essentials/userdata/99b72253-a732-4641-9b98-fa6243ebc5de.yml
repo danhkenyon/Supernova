@@ -17,7 +17,7 @@ timestamps:
   mute: 0
   jail: 0
   onlinejail: 0
-  logout: 1795961593690
+  logout: 1795968000552
   login: 1795961642689
 money: '0'
 last-account-name: dankenyon
@@ -32,8 +32,8 @@ lastlocation:
 logoutlocation:
   world: 0093eff2-e561-4c9e-b53e-91b1347a99e6
   world-name: world
-  x: 122.04939244604132
-  y: 165.0
-  z: 85.41989044477656
-  yaw: -179.947265625
-  pitch: -0.4000065326690674
+  x: 125.47353359751308
+  y: 181.6238043716985
+  z: 84.80090774822008
+  yaw: 162.5
+  pitch: -9.249856948852539
