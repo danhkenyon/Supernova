@@ -25,6 +25,7 @@ import net.minepact.supernova.api.server.DEFAULT_SERVER_PORT
 import net.minepact.supernova.api.server.DEFAULT_SERVER_TYPE
 import net.minepact.supernova.api.server.ServerInfo
 import net.minepact.supernova.api.server.ServerType
+import net.minepact.supernova.core.global.commands.dev.DatabaseTestRunner
 import net.minepact.supernova.core.global.runnables.VanishRunnable
 import org.bukkit.Bukkit
 import org.bukkit.plugin.java.JavaPlugin
@@ -52,8 +53,6 @@ class Main : JavaPlugin() {
         val config: ConfigFile = ConfigRegistry.get("config") ?: throw IllegalArgumentException("The config file could not be loaded!")
 
         Logger.log("Fetching server information...")
-        val serverName = (config.setValueIfNull(ConfigValue("server.name", DEFAULT_SERVER_NAME)).value) as String
-        val serverTypeIdentifier = (config.setValueIfNull(ConfigValue("server.type", DEFAULT_SERVER_TYPE.name)).value) as String
         serverInfo = ServerInfo(
             name = config.setValueIfNull(ConfigValue("server.name", DEFAULT_SERVER_NAME)).value as String,
             type = ServerType.fromName((config.setValueIfNull(ConfigValue("server.type", DEFAULT_SERVER_TYPE.name)).value) as String),
