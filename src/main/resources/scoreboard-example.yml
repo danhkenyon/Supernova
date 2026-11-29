@@ -18,10 +18,16 @@ default:
     world: null
     server: null
   lines:
-    - "Date: %date%"
+    - "{animation:date-time}"
     - " "
     - "<dark_purple>UUID: <white>%uuid%</white>"
     - "<dark_purple>Name: <white>%username%</white>"
     - "<dark_purple>Vanished: %vanished%"
     - " "
     - "<gray>Discord: discord.gg/nexus"
+  animations:
+    date-time:
+      interval: 1 # Seconds
+      lines:
+        - "<gray>Date: %date%"
+        - "<gray>Time: %time%"

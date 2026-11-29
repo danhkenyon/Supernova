@@ -1,8 +1,7 @@
 {
   "stats": {
-    "minecraft:dropped": {
-      "minecraft:mutton": 2,
-      "minecraft:black_wool": 1
+    "minecraft:killed": {
+      "minecraft:sheep": 1
     },
     "minecraft:used": {
       "minecraft:gray_concrete_powder": 46,
@@ -11,29 +10,30 @@
       "minecraft:polished_deepslate_stairs": 44,
       "minecraft:deepslate": 7
     },
+    "minecraft:dropped": {
+      "minecraft:mutton": 2,
+      "minecraft:black_wool": 1
+    },
     "minecraft:picked_up": {
       "minecraft:black_wool": 1,
       "minecraft:mutton": 2
     },
-    "minecraft:killed": {
-      "minecraft:sheep": 1
-    },
     "minecraft:custom": {
-      "minecraft:time_since_rest": 16835,
-      "minecraft:walk_one_cm": 37803,
-      "minecraft:leave_game": 94,
+      "minecraft:time_since_rest": 49098,
+      "minecraft:walk_one_cm": 42904,
+      "minecraft:leave_game": 95,
       "minecraft:mob_kills": 1,
       "minecraft:walk_under_water_one_cm": 48129,
       "minecraft:damage_taken": 1440,
       "minecraft:damage_dealt": 70,
-      "minecraft:play_time": 1665653,
-      "minecraft:jump": 523,
-      "minecraft:time_since_death": 16815,
+      "minecraft:play_time": 1697916,
+      "minecraft:jump": 550,
+      "minecraft:time_since_death": 49078,
       "minecraft:drop": 2,
-      "minecraft:sprint_one_cm": 37226,
-      "minecraft:fall_one_cm": 21682,
-      "minecraft:total_world_time": 1665653,
-      "minecraft:fly_one_cm": 6240741,
+      "minecraft:sprint_one_cm": 38257,
+      "minecraft:fall_one_cm": 22457,
+      "minecraft:total_world_time": 1697916,
+      "minecraft:fly_one_cm": 6247114,
       "minecraft:walk_on_water_one_cm": 3599,
       "minecraft:crouch_one_cm": 5510,
       "minecraft:sneak_time": 8082,

@@ -21,6 +21,7 @@ import net.minepact.supernova.api.scoreboard.ScoreboardRegistry
 import net.minepact.supernova.api.scoreboard.ScoreboardRunnable
 import net.minepact.supernova.api.scoreboard.findScoreboards
 import net.minepact.supernova.api.server.DEFAULT_SERVER_NAME
+import net.minepact.supernova.api.server.DEFAULT_SERVER_PORT
 import net.minepact.supernova.api.server.DEFAULT_SERVER_TYPE
 import net.minepact.supernova.api.server.ServerInfo
 import net.minepact.supernova.api.server.ServerType
@@ -53,7 +54,11 @@ class Main : JavaPlugin() {
         Logger.log("Fetching server information...")
         val serverName = (config.setValueIfNull(ConfigValue("server.name", DEFAULT_SERVER_NAME)).value) as String
         val serverTypeIdentifier = (config.setValueIfNull(ConfigValue("server.type", DEFAULT_SERVER_TYPE.name)).value) as String
-        serverInfo = ServerInfo(name = serverName, type = ServerType.fromName(serverTypeIdentifier))
+        serverInfo = ServerInfo(
+            name = config.setValueIfNull(ConfigValue("server.name", DEFAULT_SERVER_NAME)).value as String,
+            type = ServerType.fromName((config.setValueIfNull(ConfigValue("server.type", DEFAULT_SERVER_TYPE.name)).value) as String),
+            port = config.setValueIfNull(ConfigValue("server.port", DEFAULT_SERVER_PORT)).value as Int
+        )
 
         Logger.log("Fetching spawn information...")
         spawnData = SpawnData(

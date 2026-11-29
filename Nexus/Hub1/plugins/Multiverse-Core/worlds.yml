@@ -101,7 +101,7 @@ minecraft:pvp:
   hidden: false
   hunger: true
   keep-spawn-in-memory: false
-  meta: { }
+  meta: {}
   player-limit: -1
   portal-form: all
   pvp: true
@@ -119,43 +119,43 @@ minecraft:pvp:
       spawn: true
       tick-rate: '@unset'
       spawn-limit: '@unset'
-      exceptions: [ ]
+      exceptions: []
     animal:
       spawn: true
       tick-rate: '@unset'
       spawn-limit: '@unset'
-      exceptions: [ ]
+      exceptions: []
     water_animal:
       spawn: true
       tick-rate: '@unset'
       spawn-limit: '@unset'
-      exceptions: [ ]
+      exceptions: []
     water_ambient:
       spawn: true
       tick-rate: '@unset'
       spawn-limit: '@unset'
-      exceptions: [ ]
+      exceptions: []
     water_underground_creature:
       spawn: true
       tick-rate: '@unset'
       spawn-limit: '@unset'
-      exceptions: [ ]
+      exceptions: []
     ambient:
       spawn: true
       tick-rate: '@unset'
       spawn-limit: '@unset'
-      exceptions: [ ]
+      exceptions: []
     axolotl:
       spawn: true
       tick-rate: '@unset'
       spawn-limit: '@unset'
-      exceptions: [ ]
+      exceptions: []
     misc:
       spawn: true
       tick-rate: '@unset'
       spawn-limit: '@unset'
-      exceptions: [ ]
-  world-blacklist: [ ]
+      exceptions: []
+  world-blacklist: []
   read-only:
     environment: normal
     generator-settings: ''

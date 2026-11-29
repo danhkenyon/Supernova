@@ -42,7 +42,7 @@ fun findItems(basePackage: String): List<Item> {
                         items.add(instance)
                     }
                 } catch (exception: Exception) {
-                    Logger.log("Could not discover listener $className: ${exception.message}", LogType.WARN)
+                    Logger.log("Could not discover item $className: ${exception.message}", LogType.WARN)
                 }
             }
     }
